@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Countdown App</title>
+  <style>
+    * {
+      font-size: 40px;
+      text-align: center;
+      font-family: Calibri, sans-serif;
+    }
+    body {
+      background-color: linen;
+    }
+    input {
+      font-size: 30px;
+      padding: 8px;
+      margin: 10px;
+    }
+    input[type="submit"] {
+      cursor: pointer;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+    }
+    input[type="submit"]:hover {
+      background: #388e3c;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Birthday Countdown 🎂</h1>
+
+  <form onsubmit="countdown(event)">
+    <input type="date" id="dob" placeholder="Enter DOB: yyyy-MM-dd" />
+    <br/><br/>
+    <input type="submit" value="Find Countdown" />
+  </form>
+
+  <h2 id="msg"></h2>
+
+  <script>
+    function countdown(event) {
+      event.preventDefault();
+
+      let dob = document.getElementById("dob").value;
+      let msg = document.getElementById("msg");
+
+      if (!dob) {
+        msg.innerHTML = "⚠️ Please enter your Date of Birth.";
+        return;
+      }
+
+      let bd = new Date(dob);
+      let today = new Date();
+
+      // ✅ Block DOBs that are today or in the future
+      if (bd >= today) {
+        msg.innerHTML = "⚠️ DOB must be before the current date (no future dates allowed).";
+        return;
+      }
+
+      // ✅ Block DOBs in the current year
+      if (bd.getFullYear() >= today.getFullYear()) {
+        msg.innerHTML = "⚠️ DOB must be before the current year.";
+        return;
+      }
+
+      // 🎯 Calculate next birthday
+      let nextBirthday = new Date(today.getFullYear(), bd.getMonth(), bd.getDate());
+
+      // If this year's birthday has already passed → next year
+      if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+      }
+
+      // Difference in days
+      let diffTime = nextBirthday - today;
+      let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 0) {
+        msg.innerHTML = "🎉 Happy Birthday! 🥳";
+        return;
+      }
+
+      // Calculate upcoming age
+      let upcomingAge = nextBirthday.getFullYear() - bd.getFullYear();
+
+      msg.innerHTML = `Only <b>${diffDays}</b> days left until your <b>${upcomingAge}th</b> Birthday!`;
+    }
+  </script>
+</body>
+</html>
